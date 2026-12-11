@@ -17,8 +17,11 @@ add_executable(soundshelf src/main.cpp ${ALL_SOURCES})
 
 
 # всеки .cpp в tests/ става СВОЯ executable цел (защото всеки има свой main())
-file(GLOB TEST_SOURCES "tests/*.cpp")
+# enable_testing + add_test -> всички тестове се пускат наведнъж с:  ctest --test-dir build
+enable_testing()
+file(GLOB TEST_SOURCES CONFIGURE_DEPENDS "tests/*.cpp")
 foreach(test_src ${TEST_SOURCES})
     get_filename_component(test_name ${test_src} NAME_WE)
     add_executable(${test_name} ${ALL_SOURCES} ${test_src})
+    add_test(NAME ${test_name} COMMAND ${test_name} WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 endforeach()

@@ -2,6 +2,7 @@
 #define AUDIO_ITEM_HPP
 
 #include <string>
+#include <memory>
 
 enum class Genre
 {
@@ -25,13 +26,13 @@ public:
     double getDuration() const { return duration; }
     const std::string& getTitle() const { return title; }
     const std::string& getCreator() const { return creator; }
-    const Genre getGenre() const { return genre; }
+    Genre getGenre() const { return genre; }
     int getPlayCount() const { return playCount; }
 
     // Полиморфно поведение при различните типове песни
     virtual void play() { playCount++; }
     virtual std::string getInfo() const = 0;
-    virtual AudioItem *clone() const = 0;
+    virtual std::unique_ptr<AudioItem> clone() const = 0;
 
     // връща "Album Track", "Podcast episode"
     virtual std::string getTypeLabel() const = 0;

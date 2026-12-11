@@ -29,6 +29,11 @@ void Playlist::removeTrack(AudioItem *item)
     tracks.erase(iter);
 }
 
+void Playlist::purgeTrack(const AudioItem *item)
+{
+    tracks.erase(std::remove(tracks.begin(), tracks.end(), item), tracks.end());
+}
+
 std::string Playlist::getInfo() const
 {
     return "[" + getTypeLabel() + "] " + name + " - " +

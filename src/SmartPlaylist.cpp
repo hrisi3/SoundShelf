@@ -1,20 +1,20 @@
 #include "SmartPlaylist.hpp"
 #include "exceptions/LibraryExceptions.hpp"
 #include "utils.hpp"
-#include "algorithm"
+#include <algorithm>
 
-SmartPlaylist::SmartPlaylist(std::string name, SmartCriteria criteria, Genre genreFilter, std::string artistFiler, int limit)
+SmartPlaylist::SmartPlaylist(std::string name, SmartCriteria criteria, Genre genreFilter, std::string artistFilter, int limit)
     : Playlist(std::move(name)), criteria(criteria), genreFilter(genreFilter),
-      artistFiler(std::move(artistFiler)), limit(limit)
+      artistFilter(std::move(artistFilter)), limit(limit)
 {
 }
 
-void SmartPlaylist::addTrack(AudioItem *item)
+void SmartPlaylist::addTrack(AudioItem * /*item*/)
 {
     throw InvalidOperationException("Cannot manually add tracks to smart playlist \"" + name + "\"");
 }
 
-void SmartPlaylist::removeTrack(AudioItem *item)
+void SmartPlaylist::removeTrack(AudioItem * /*item*/)
 {
     throw InvalidOperationException("Cannot manually remove tracks from smart playlist \"" + name + "\"");
 }
@@ -31,8 +31,9 @@ void SmartPlaylist::refresh(const std::vector<AudioItem *> &source)
         break;
     case SmartCriteria::BY_ARTIST:
         for (auto *item : source)
-            if (toLower(item->getCreator()) == toLower(artistFiler))
+            if (toLower(item->getCreator()) == toLower(artistFilter))
                 tracks.push_back(item);
+        break; // без break изпълнението "пропада" в MOST_PLAYED и замазва резултата
     case SmartCriteria::MOST_PLAYED:
         tracks = source;
         std::sort(tracks.begin(), tracks.end(), [](AudioItem *a, AudioItem *b)

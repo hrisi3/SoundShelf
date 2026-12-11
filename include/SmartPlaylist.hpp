@@ -16,7 +16,7 @@ class SmartPlaylist : public Playlist
 {
 public:
     SmartPlaylist(std::string name, SmartCriteria criteria, Genre genreFilter = Genre::OTHER,
-                  std::string artistFiler = "", int limit = 10);
+                  std::string artistFilter = "", int limit = 10);
 
     virtual std::string getTypeLabel() const override
     {
@@ -29,10 +29,16 @@ public:
 
     virtual void refresh(const std::vector<AudioItem *> &source) override;
 
+    // нужни за записване (persistence) - за да можем да пресъздадем плейлиста при зареждане
+    SmartCriteria getCriteria() const { return criteria; }
+    Genre getGenreFilter() const { return genreFilter; }
+    const std::string &getArtistFilter() const { return artistFilter; }
+    int getLimit() const { return limit; }
+
 private:
     SmartCriteria criteria;
     Genre genreFilter;
-    std::string artistFiler;
+    std::string artistFilter;
     int limit;
 };
 

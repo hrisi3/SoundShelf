@@ -9,7 +9,7 @@ class PodcastEpisode : public AudioItem
 public:
     PodcastEpisode(std::string title, std::string artist, double duration, Genre genre,
                     std::string showName, int episodeNum, Date releaseD);
-    virtual AudioItem *clone() const override { return new PodcastEpisode(*this); }
+    std::unique_ptr<AudioItem> clone() const override { return std::make_unique<PodcastEpisode>(*this); }
 
     virtual void play() override;
     virtual std::string getInfo() const override;

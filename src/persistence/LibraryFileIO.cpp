@@ -10,6 +10,8 @@
 void LibraryFileIO::saveSongs(const std::string &path, const std::vector<AudioItem *> &songs)
 {
     std::ofstream out(path); // отваря/създава файла за писане
+    if (!out)
+        throw LibraryException("Cannot open " + path + " for writing");
     out << songs.size() << "\n"; // първи ред: брой песни
     for (const auto *song : songs)
         out << song->serialize() << "\n"; // всяка песен ->собствения си ред
@@ -60,15 +62,19 @@ std::vector<std::unique_ptr<AudioItem>> LibraryFileIO::loadSongs(const std::stri
 {
     std::ifstream in(path);
     std::vector<std::unique_ptr<AudioItem>> result;
+    if (!in)
+        return result; // няма файл (първо стартиране) -> празна библиотека, не грешка
 
-    int count; // 2
+
+    int count = 0; // 2  (инициализирано: ако четенето се провали, да не е боклук)
     in >> count; // чете 2,но спира точно преди символа за нов ред-не взима "\n"
     in.ignore(); // изяжда "\n" преди getline
 
     for (int i = 0; i < count; i++)
     {
         std::string line;
-        std::getline(in, line);
+        if (!std::getline(in, line))
+            throw LibraryException("Corrupted songs file: expected " + std::to_string(count) + " songs");
         result.push_back(parseAudioItem(line));
     }
     return result;

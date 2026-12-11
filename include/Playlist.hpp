@@ -28,6 +28,10 @@ public:
 
     virtual void refresh(const std::vector<AudioItem *> &source) { (void)source; }
 
+    // маха ВСИЧКИ срещания на песента, без exception и за двата типа плейлисти.
+    // Вика се от Library::removeSong, за да не остане "висящ" указател към изтрита песен.
+    void purgeTrack(const AudioItem *item);
+
 protected:
     std::string name;
     std::vector<AudioItem*> tracks; // non-owning

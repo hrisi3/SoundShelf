@@ -17,6 +17,11 @@ const std::vector<Review> &ReviewManager::getReviews(AudioItem *song) const
     return iter->second;
 }
 
+void ReviewManager::removeAllFor(const AudioItem *song)
+{
+    reviewsBySong.erase(const_cast<AudioItem *>(song));
+}
+
 double ReviewManager::getAverageRating(AudioItem *song) const
 {
     const std::vector<Review> &reviews = getReviews(song);

@@ -36,4 +36,24 @@ int main()
     assert(pl.getTypeLabel() == "Smart Playlist");
     std::cout << "getTypeLabel: OK (" << pl.getTypeLabel() << ")\n";
 
-};
+    // BY_ARTIST - преди липсваше break и изпълнението "пропадаше" в MOST_PLAYED
+    SmartPlaylist queen("Only Queen", SmartCriteria::BY_ARTIST, Genre::OTHER, "queen");
+    queen.refresh(source);
+    assert(queen.getTrackCount() == 1);
+    assert(queen.getTracks()[0] == &track1);
+    std::cout << "BY_ARTIST: OK (1 track)\n";
+
+    // BY_GENRE
+    SmartPlaylist rock("Rock", SmartCriteria::BY_GENRE, Genre::ROCK);
+    rock.refresh(source);
+    assert(rock.getTrackCount() == 2);
+    std::cout << "BY_GENRE: OK (2 tracks)\n";
+
+    // ръчно добавяне е забранено
+    try { rock.addTrack(&ep); assert(false); }
+    catch (const InvalidOperationException &) { std::cout << "addTrack on smart: OK - caught\n"; }
+
+    std::cout << "\nAll SmartPlaylist tests passed!\n";
+    return 0;
+
+}

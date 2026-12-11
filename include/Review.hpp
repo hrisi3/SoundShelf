@@ -13,8 +13,10 @@ public:
     const std::string &getText() const { return text; }
 
 private:
-    int rating; // 1-10
+    // редът на деклариране = редът на инициализация (C++ винаги ползва реда от класа,
+    // не реда в списъка на конструктора), затова username е първи
     std::string username;
+    int rating; // 1-10
     std::string text;
 };
 

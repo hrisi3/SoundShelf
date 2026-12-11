@@ -9,7 +9,7 @@ public:
     AlbumTrack(std::string title, std::string artist, double duration, Genre genre,
                std::string albumName, int trackNum, int releaseY);
 
-    AudioItem *clone() const override { return new AlbumTrack(*this); }
+    std::unique_ptr<AudioItem> clone() const override { return std::make_unique<AlbumTrack>(*this); }
     virtual void play() override;
     virtual std::string getInfo() const override;
 
