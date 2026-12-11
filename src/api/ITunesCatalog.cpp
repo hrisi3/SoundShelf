@@ -4,6 +4,7 @@
 #include "utils.hpp"
 #include "nlohmann/json.hpp"
 #include <algorithm>
+#include <cctype>
 #include <cstdio>
 
 using json = nlohmann::json;
