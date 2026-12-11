@@ -32,6 +32,22 @@ else()
     target_compile_options(soundshelf_core PRIVATE -Wall -Wextra)
 endif()
 
+# ------------------------------------------------------------------ HTTP за Version 4
+# Windows: WinHTTP е част от системата -> нищо за инсталиране.
+# Linux/macOS: ползваме libcurl, ако е инсталирана; иначе приложението работи без онлайн търсене.
+if(WIN32)
+    target_compile_definitions(soundshelf_core PUBLIC SOUNDSHELF_HAS_WINHTTP)
+    target_link_libraries(soundshelf_core PUBLIC winhttp)
+else()
+    find_package(CURL QUIET)
+    if(CURL_FOUND)
+        target_compile_definitions(soundshelf_core PUBLIC SOUNDSHELF_HAS_CURL)
+        target_link_libraries(soundshelf_core PUBLIC CURL::libcurl)
+    else()
+        message(STATUS "libcurl not found - online song search will be disabled")
+    endif()
+endif()
+
 # основното приложение
 add_executable(soundshelf src/main.cpp)
 target_link_libraries(soundshelf PRIVATE soundshelf_core)
