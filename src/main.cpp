@@ -1,47 +1,36 @@
 /*
-Compile: g++ -std=c++17 -Iinclude src/*.cpp -o test
-Iinclude -> проверява и в header-ите
+  SoundShelf - конзолна музикална библиотека
+
+  Компилиране (от корена на проекта):
+      cmake -S . -B build
+      cmake --build build
+  Стартиране:
+      build/soundshelf                    (данните са в папка data/)
+      build/soundshelf --data mydata      (друга папка)
 */
 
 #include <iostream>
-#include "AlbumTrack.hpp"
-#include "Date.hpp"
-#include <memory>
+#include <string>
+#include "app/SoundShelfApp.hpp"
+#include "persistence/TextFileStorage.hpp"
 
-#include "PodcastEpisode.hpp"
-#include "Playlist.hpp"
-
-int main()
+int main(int argc, char *argv[])
 {
-    //AlbumTrack работи
-     std::unique_ptr<AudioItem> song = std::make_unique<AlbumTrack>(
-          "Bohemian Rhapsody", "Queen", 355.0, Genre::ROCK,
-          "A Night at the Opera", 11, 1975);
+    std::string dataDir = "data";
 
-    //   song->play();
-    //   std::cout << song->getInfo() << "\n";
-    //   std::cout << "Type: " << song->getTypeLabel() << "\n";
-    //   std::cout << "Play count: " << song->getPlayCount() << "\n";
-    //   std::cout << "Matches 'queen': " << song->matchesSearch("queen") << "\n";
-    //   std::cout << "Matches 'jazz': " << song->matchesSearch("jazz") << "\n";
-  
+    for (int i = 1; i < argc; i++)
+    {
+        std::string arg = argv[i];
+        if (arg == "--data" && i + 1 < argc)
+            dataDir = argv[++i];
+        else
+        {
+            std::cout << "Usage: soundshelf [--data DIR]\n";
+            return arg == "--help" ? 0 : 1;
+        }
+    }
 
-    /* Date работи
-      Date d(9, 5, 2003);
-      std::cout << d.toString();
-    */
-
-    /* Podcast работи
-    std::unique_ptr<PodcastEpisode> podcast = std::make_unique<PodcastEpisode>(
-        "Is it worth it?", "Hristina", 400, Genre::OTHER, "FMI sucks", 156, Date(10, 7, 2026));
-    podcast->play();
-    std::cout << podcast->getInfo() << "\n";
-    std::cout << "Type: " << podcast->getTypeLabel() << "\n";
-    std::cout << "Play count: " << podcast->getPlayCount() << "\n";
-    std::cout << "Matches fmi: " << podcast->matchesSearch("fmi") << "\n";
-    */
-
-    
-
-    return 0;
+    TextFileStorage storage(dataDir);
+    SoundShelfApp app(storage, nullptr, std::cin, std::cout);
+    return app.run();
 }
